@@ -1,3 +1,16 @@
+# Compiled binaries
+# g++/go build output has no extension (a.out, 1995/A, ferris_wheel...),
+# so ignore every extensionless file, then re-allow real text files.
+*
+!*/
+!*.*
+*.out
+*.exe
+!Dockerfile
+!Makefile
+!LICENSE
+!advent_of_code/**/*[iI]nput*
+
 # Original patterns
 *.txt
 node_modules/
