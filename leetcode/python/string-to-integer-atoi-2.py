@@ -51,4 +51,23 @@ Constraints:
 """
 class Solution:
     def myAtoi(self, s: str) -> int:
-        pass
+        answer = 0
+        isPositive = True
+        num = ['0','1','2','3','4', '5', '6', '7', '8', '9']
+        i = 0
+        #leading whitespace trimmed
+        while i < len(s) and s[i] == ' ':
+            i+=1
+        #leading zeroes getting trimmed
+        if s[i] == '-':
+            isPositive = False
+            i+=1
+        while i < len(s) and s[i] == '0':
+            i+=1
+        while i < len(s):
+            if s[i] not in num:
+                break
+            else:
+                answer = 10*answer+(ord(s[i])-ord('0'))
+            i+=1
+        return answer if isPositive else -answer
