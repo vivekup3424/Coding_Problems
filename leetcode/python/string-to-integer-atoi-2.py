@@ -50,24 +50,30 @@ Constraints:
       (0-9), ' ', '+', '-', and '.'.
 """
 class Solution:
+    INT_MIN = -2**31
+    INT_MAX = 2**31 - 1
+
     def myAtoi(self, s: str) -> int:
-        answer = 0
-        isPositive = True
-        num = ['0','1','2','3','4', '5', '6', '7', '8', '9']
+        n = len(s)
         i = 0
-        #leading whitespace trimmed
-        while i < len(s) and s[i] == ' ':
-            i+=1
-        #leading zeroes getting trimmed
-        if s[i] == '-':
-            isPositive = False
-            i+=1
-        while i < len(s) and s[i] == '0':
-            i+=1
-        while i < len(s):
-            if s[i] not in num:
-                break
-            else:
-                answer = 10*answer+(ord(s[i])-ord('0'))
-            i+=1
-        return answer if isPositive else -answer
+
+        # 1. Skip leading whitespace
+        while i < n and s[i] == ' ':
+            i += 1
+
+        # 2. Read an optional sign
+        sign = 1
+        if i < n and s[i] in '+-':
+            if s[i] == '-':
+                sign = -1
+            i += 1
+
+        # 3. Read digits until the first non-digit (leading zeros add 0, so they're harmless)
+        result = 0
+        while i < n and s[i].isdigit():
+            result = result * 10 + int(s[i])
+            i += 1
+
+        # 4. Apply sign and clamp to 32-bit range
+        result *= sign
+        return max(self.INT_MIN, min(self.INT_MAX, result))
