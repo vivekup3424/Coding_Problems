@@ -41,6 +41,47 @@ Constraints:
       32-bit integer.
 """
 class Solution:
+    def parseVersion(self, version: str) -> list[int]:
+        ans = []
+        temp = 0
+        for i in version:
+            if i == '.':
+                ans.append(temp)
+                temp = 0
+            else:
+                temp = 10*temp + (ord(i)-ord('0'))
+        ans.append(temp)
+        return ans
     def compareVersion(self, version1: str, version2: str) -> int:
-        for s in len(version1):
-            
+        ans1 = self.parseVersion(version1)
+        ans2 = self.parseVersion(version2)
+        max_length = max(len(ans1), len(ans2))
+        ans1 += [0] * (max_length - len(ans1))
+        ans2 += [0] * (max_length - len(ans2))
+        for i in range(max_length):
+            if ans1[i] < ans2[i]:
+                return -1
+            elif ans1[i] > ans2[i]:
+                return 1
+        return 0
+
+    def compareVersionTwoPointer(self, version1: str, version2: str) -> int:
+        n1, n2 = len(version1), len(version2)
+        i = j = 0
+        while i < n1 or j < n2:
+            # read one revision from each string; an exhausted string gives 0
+            x1 = x2 = 0
+            while i < n1 and version1[i] != '.':
+                x1 = 10 * x1 + (ord(version1[i]) - ord('0'))
+                i += 1
+            while j < n2 and version2[j] != '.':
+                x2 = 10 * x2 + (ord(version2[j]) - ord('0'))
+                j += 1
+            if x1 < x2:
+                return -1
+            if x1 > x2:
+                return 1
+            # skip the '.' separators
+            i += 1
+            j += 1
+        return 0
