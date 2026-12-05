@@ -68,7 +68,7 @@ class Solution:
                 sign = -1
             i += 1
 
-        # 3. Read digits until the first non-digit (leading zeros add 0, so they're harmless)
+        # 3. Read digits until the first non-digit
         result = 0
         while i < n and s[i].isdigit():
             result = result * 10 + int(s[i])
