@@ -62,9 +62,11 @@ class Solution:
             print("neighbors = ", neighbors)
 
         visited = set()
+        answer = []
         def dfs(node):
             if node in visited:
                 return
+            answer.append(node)
             visited.add(node)
             for neighbor in graph[node]:
                 dfs(neighbor)
@@ -72,3 +74,4 @@ class Solution:
         for key, value in outdegree.items():
             if value == 1:
                 dfs(key)
+        return answer
