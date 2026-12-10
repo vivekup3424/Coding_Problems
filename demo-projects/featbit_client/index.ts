@@ -13,8 +13,7 @@ const fbClient = new FbClientBuilder()
   .build();
 
 // the server SDK evaluates per user, so the user is passed to each call
-const user = new UserBuilder('platform_agent_Keus-5d176c23-749f-4df5-86bc-1d5a85e242db_manager')
-  .name('Platform Agent - Keus-5d176c23-749f-4df5-86bc-1d5a85e242db')
+const user = new UserBuilder('platform_agent_Keus-f807e2ff-a6e4-46a9-b7fa-40d96032717d_manager')
   .build();
 
 const defaultValue: unknown = {}; // returned when the flag can't be evaluated
