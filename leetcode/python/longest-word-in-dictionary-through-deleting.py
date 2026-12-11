@@ -24,8 +24,21 @@ Constraints:
 """
 from typing import List
 class Solution:
+    def isSubsequence(self, word: str, s: str) -> bool:
+        # True if word can be formed by deleting characters from s
+        j = 0
+        for i in range(len(s)):
+            if j == len(word):
+                break
+            if s[i] == word[j]:
+                j += 1
+        return j == len(word)
     def findLongestWord(self, s: str, dictionary: List[str]) -> str:
         print("sorting dictionary based on decreasing length and lexographical order:-")
         dictionary.sort(key = lambda x: (-len(x),x))
         print(dictionary)
-        
+        #greedily matching with first availabe word in dictionary
+        for word in dictionary:
+            if self.isSubsequence(word,s):
+                return word
+        return ""
