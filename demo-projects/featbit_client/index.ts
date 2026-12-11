@@ -1,9 +1,9 @@
 import { FbClientBuilder, UserBuilder } from '@featbit/node-server-sdk';
 
-const flagKey = 'platform-agent-raspbian';
+const flagKey = 'platform-agent';
 
 // this is the environment's *server* secret; set FEATBIT_SDK_KEY in .env to override it
-const sdkKey = process.env.FEATBIT_SDK_KEY ?? 'nftn74MWPkqu56M1cxyMagiHtY62s8akWbarh4TQn7Fg';
+const sdkKey = process.env.FEATBIT_SDK_KEY || '';
 
 // initialization
 const fbClient = new FbClientBuilder()
@@ -13,7 +13,7 @@ const fbClient = new FbClientBuilder()
   .build();
 
 // the server SDK evaluates per user, so the user is passed to each call
-const user = new UserBuilder('platform_agent_Keus-1c39b7fd-67f8-4f94-ad3b-d1c3e513cc9a_manager')
+const user = new UserBuilder('Keus-660d9ed5-39d1-497c-9f79-39766371fea2-main-platform-agent')
   .build();
 
 const defaultValue: unknown = {}; // returned when the flag can't be evaluated
