@@ -52,7 +52,19 @@ class Solution:
         n = len(land[0]) #cols
         visited = [[0 for _ in range(n)] for _ in range(m)]
         answer = []
-        for i in m:
-            for j in n:
-                if land[i][j] == 1
+        for i in range(m):
+            for j in range(n):
+                if land[i][j] == 1 and visited[i][j] == False:
+                    dfs
+        
+        def dfs(self, i, j):
+            if ( i< 0 or i >= m or j < 0 or j >= n or visited[i][j]):
+                return
+            visited[i][j] = True
+            directions = [[1,0], [-1,0], [0,1,], [0, -1]]:
+            for [x,y] in directions:
+                if land[i+x][j+y] == 1:
+                    dfs(i+x,j+y)
+                    
+                
         return answer
