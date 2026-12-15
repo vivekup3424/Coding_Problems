@@ -46,25 +46,38 @@ Constraints:
     - Groups of farmland are rectangular in shape.
 """
 from typing import List
+
+
 class Solution:
     def findFarmland(self, land: List[List[int]]) -> List[List[int]]:
-        m = len(land) #rows
-        n = len(land[0]) #cols
-        visited = [[0 for _ in range(n)] for _ in range(m)]
+        m = len(land)  # rows
+        n = len(land[0])  # cols
+        visited = [[False] * n for _ in range(m)]
         answer = []
-        for i in range(m):
-            for j in range(n):
-                if land[i][j] == 1 and visited[i][j] == False:
-                    dfs
-        
-        def dfs(self, i, j):
-            if ( i< 0 or i >= m or j < 0 or j >= n or visited[i][j]):
+        corner = [0, 0]  # bottom-right of current group
+
+        def dfs(i, j):
+            if i < 0 or i >= m or j < 0 or j >= n or visited[i][j] or land[i][j] == 0:
                 return
             visited[i][j] = True
-            directions = [[1,0], [-1,0], [0,1,], [0, -1]]:
-            for [x,y] in directions:
-                if land[i+x][j+y] == 1:
-                    dfs(i+x,j+y)
-                    
-                
+            corner[0] = max(corner[0], i)
+            corner[1] = max(corner[1], j)
+            directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+            for x, y in directions:
+                dfs(i + x, j + y)
+
+        for i in range(m):
+            for j in range(n):
+                if land[i][j] == 1 and not visited[i][j]:
+                    corner[0], corner[1] = i, j
+                    dfs(i, j)
+                    answer.append([i, j, corner[0], corner[1]])
+
         return answer
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.findFarmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]))  # [[0,0,0,0],[1,1,2,2]]
+    print(s.findFarmland([[1, 1], [1, 1]]))  # [[0,0,1,1]]
+    print(s.findFarmland([[0]]))  # []
