@@ -307,7 +307,7 @@ async function main(): Promise<void> {
   });
 
   await uploadEvents([event]);
-  const fcmtoken = "dMY7AAB_ST6rCbxUH1ZH3D:APA91bGNvQtlhtoKHWNNm6_qPOfn-jKKkGnfyQwznwpy-vI9q35F-wRVLhcufgvok-5CMzZSgpu5ZxpYYtlKmgimOOSlXFPxD5PySBhM939sZ3eoemEXROk"
+  const fcmtoken = "f2gbLEHbQ-mWNLa0aR1kW6:APA91bFdocBEJcKnORemOADtPFgxIPAuUtDEk42SQ1Fujw3Gui0l12zzzZ-6M6J4oT7ADUZhmzK-tvd9upVikqZTmIxG5qfqNGdfMSPcC5bx5ceY4IQBgrg"
   await sendPushNotificationViaFCM(
     fcmtoken,
     "this one is from direct FCM",
