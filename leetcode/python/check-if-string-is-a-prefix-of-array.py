@@ -35,10 +35,8 @@ class Solution:
         i, j = 0, 0
         while i < len(s) and j < len(words):
             k = len(words[j])
-            if s[i:i+j] != words[j]:
+            if s[i:i+k] != words[j]:
                 return False
             i += k
             j += 1
-        if i == len(s):
-            return True
-        return False
+        return i == len(s)
