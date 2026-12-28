@@ -12,4 +12,6 @@ class Solution:
                 if isLeftZero and isRightZero:
                     flowerbed[i]=1
                     count+=1
+                    if count >= n:
+                        return True
             return count>=n
