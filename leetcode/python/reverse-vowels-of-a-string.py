@@ -20,14 +20,19 @@ Constraints:
     - 1 <= s.length <= 3 * 10^5
     - s consists of printable ASCII characters.
 """
+vowels = set("aeiouAEIOU")
+
 class Solution:
-    @staticmethod
-    def isVowel(c):
-        vowels = ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']
-        if(c in vowels):
-            return True
-        return False
     def reverseVowels(self, s: str) -> str:
-        arr = []
-        for c in s:
-            
+        arr = list(s)
+        n = len(s)
+        left, right = 0, n-1
+        while left < right:
+            while(left < right and s[left] not in vowels):
+                left+=1
+            while(left < right and s[right] not in vowels):
+                right-=1
+            arr[left], arr[right] = arr[right], arr[left]
+            left+=1
+            right-=1
+        return "".join(arr)

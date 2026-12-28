@@ -26,7 +26,7 @@ Constraints:
 """
 from typing import List
 class Solution:
-    def productExceptSelf(self, nums: List[int]) -> List[int]:
+    def productExceptSelfFirst(self, nums: List[int]) -> List[int]:
         n = len(nums)
         leftProductPrefix = []
         rightProductPrefix = []
@@ -43,4 +43,18 @@ class Solution:
         ans = []
         for i in range(n):
             ans[i] = leftProductPrefix[i]*rightProductPrefix[i]
+        return ans
+    
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        ans = []
+        for i in range(n):
+            if i == 0:
+                ans.append(1)
+            else:
+                ans.append(nums[i-1]* ans[i-1])
+        suffix = 1
+        for r in range(n-1,-1,-1):
+                ans[r] = ans[r]* suffix
+                suffix = nums[r]*suffix
         return ans
