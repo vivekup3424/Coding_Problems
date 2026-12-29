@@ -53,8 +53,6 @@ class Solution:
                 idx += 1
         return idx
     def compress(self, chars: List[str]) -> int:
-        if len(chars) < 2:
-            return len(chars) # early exit
         i, n, idx = 0, len(chars), 0
         while i < n:
             c = chars[i]
@@ -63,5 +61,4 @@ class Solution:
                 f += 1
                 i += 1
             idx = self.addStringInPlace(chars, c, f, idx)
-        del chars[idx:]
         return idx
