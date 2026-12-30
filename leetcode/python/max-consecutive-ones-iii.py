@@ -29,8 +29,7 @@ class Solution:
     def longestOnes(self, nums: List[int], k: int) -> int:
         i,j, max_length, n = 0, 0, 0, len(nums)
         count_zeroes = 0
-        while(i <= j and j < n):
-            j+=1
+        while(j < n):
             if(nums[j]==0):
                 count_zeroes+=1
             while(count_zeroes > k):
@@ -38,4 +37,17 @@ class Solution:
                     count_zeroes-=1
                 i+=1
             max_length = max(max_length, j-i+1)
+            j+=1
+        return max_length
 
+    def longestOnesShorter(self, nums: List[int], k: int) -> int:
+        i = 0
+        zeroes = 0
+        for num in nums:
+            if num == 0:
+                zeroes += 1
+            if zeroes > k:
+                if nums[i] == 0:
+                    zeroes -= 1
+                i += 1
+        return len(nums) - i
