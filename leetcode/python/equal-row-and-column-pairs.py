@@ -28,8 +28,15 @@ Constraints:
     - 1 <= grid[i][j] <= 10^5
 """
 from typing import List
+from collections import defaultdict
 class Solution:
     def equalPairs(self, grid: List[List[int]]) -> int:
-        rows, cols = len(grid), len(grid[0])
+        n = len(grid)
+        count = 0
+        rowFreq: defaultdict[tuple, int]= defaultdict(int)
+        for i in range(n):
+            row = []
+            for j in range(n)
+
         
-        pass
+        return count

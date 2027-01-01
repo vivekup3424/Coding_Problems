@@ -68,7 +68,7 @@ class Solution:
         ans1, ans2 = [], []
         for val in freq1.values():
             ans1.append(val)
-        for val in freq2.values:
+        for val in freq2.values():
             ans2.append(val)
         ans1.sort()
         ans2.sort()
