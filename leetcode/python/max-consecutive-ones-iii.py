@@ -34,7 +34,8 @@ class Solution:
                 count_zeroes+=1
             while(count_zeroes > k):
                 if(nums[i]==0):
-                    count_zeroes-=1
+                    count_zeroes-=
+                    1
                 i+=1
             max_length = max(max_length, j-i+1)
             j+=1
