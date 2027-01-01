@@ -35,8 +35,9 @@ class Solution:
         count = 0
         rowFreq: defaultdict[tuple, int]= defaultdict(int)
         for i in range(n):
-            row = []
-            for j in range(n)
-
-        
+            rowFreq[tuple(grid[i])]+=1
+        #going over the cols now
+        for j in range(n):
+            col = tuple(grid[i][j] for i in range(n))
+            count += rowFreq[col]
         return count
