@@ -34,8 +34,20 @@ class TreeNode:
         self.val = val
         self.left = left
         self.right = right
-class Solution:
-    def dfs(root: TreeNode, )
-    def leafSimilar(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> bool:
+def dfs(root: None | TreeNode, ans: list[int]):
+    if root == None:
+        return
+    if(root.left == None and root.right == None):
+        ans.append(root.val)
+        return
+    else:
+        dfs(root.left, ans)
+        dfs(root.right, ans)
 
-        return True
+class Solution:
+            
+    def leafSimilar(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> bool:
+        ans1, ans2 = [], []
+        dfs(root1, ans1)
+        dfs(root2, ans2)
+        return ans1 == ans2
