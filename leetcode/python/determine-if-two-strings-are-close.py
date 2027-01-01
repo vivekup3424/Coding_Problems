@@ -41,6 +41,7 @@ Constraints:
     - 1 <= word1.length, word2.length <= 10^5
     - word1 and word2 contain only lowercase English letters.
 """
+from collections import defaultdict
 class Solution:
     def closeStrings(self, word1: str, word2: str) -> bool:
         freq1 = [0 for _ in range(26)]
@@ -56,4 +57,20 @@ class Solution:
         freq1.sort()
         freq2.sort()
         return freq1 == freq2 and set1 == set2
+    
+    def alternativeMethod(self, word1: str, word2 : str) -> bool:
+        freq1 = defaultdict(int)
+        freq2 = defaultdict(int)
+        for c in word1:
+            freq1[c]+=1
+        for c in word2:
+            freq2[c]+=1
+        ans1, ans2 = [], []
+        for val in freq1.values():
+            ans1.append(val)
+        for val in freq2.values:
+            ans2.append(val)
+        ans1.sort()
+        ans2.sort()
+        return ans1 == ans2
         

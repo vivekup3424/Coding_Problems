@@ -33,13 +33,23 @@ Constraints:
 # The isBadVersion API is already defined for you.
 # def isBadVersion(version: int) -> bool:
 class Solution:
-    def isBadVersion(self, i: int) -> int:
-        return True
     def firstBadVersion(self, n: int) -> int:
-        l, r, ans = 0, n, n
+        l, r, ans = 1, n, n
         while(l <= r):
-            mid = (l+r)//n
-            if(self.isBadVersion(mid)==False):
+            mid = (l+r)//2
+            if(isBadVersion(mid)==False):
                 l = mid+1
             else:
-                ans = 
+                ans = mid
+                r = mid-1
+        return ans
+
+def isBadVersion(n : int) -> int:
+    if n < 4:
+        return False
+    return True
+def main():
+    n = 5
+    ans = Solution().firstBadVersion(n)
+    print(ans)
+    
