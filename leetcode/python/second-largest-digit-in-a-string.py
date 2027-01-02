@@ -26,4 +26,13 @@ Constraints:
 """
 class Solution:
     def secondHighest(self, s: str) -> int:
-        pass
+        largest, second_largest = -1, -1
+        for c in s:
+            if ord(c) >= ord('0') and ord(c) <= ord('9'):
+                num = int(c)
+                if num > largest:
+                    second_largest = largest
+                    largest = num
+                elif second_largest < num < largest:
+                    second_largest = num
+        return second_largest
