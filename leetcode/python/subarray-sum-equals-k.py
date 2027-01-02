@@ -21,8 +21,22 @@ Constraints:
     - -10^7 <= k <= 10^7
 """
 from typing import List
-
+from collections import defaultdict
 
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        pass
+        prefix_sum : List[int] = []
+        for num in nums:
+            if len(prefix_sum) == 0:
+                prefix_sum.append(num)
+            else:
+                prefix_sum.append(num+prefix_sum[-1])
+
+        prefix_count = defaultdict(int)
+        prefix_count[0]=1
+        ans = 0
+        for prefix in prefix_sum:
+            complement = prefix - k
+            ans += prefix_count[complement]
+            prefix_count[prefix]+=1
+        return ans
